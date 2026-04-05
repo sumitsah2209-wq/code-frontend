@@ -15,15 +15,17 @@ const product: IProduct = {
     stock: 10
 }
 
-const FeaturedList = () => {
+
+interface IProps {
+    products: IProduct[]
+}
+
+const FeaturedList = ({ products }: IProps) => {
     return (
         <div className='mt-5 grid grid-cols-5 gap-5'>
             {/* card */}
-            <ProductCard product={product} />
-            <ProductCard product={product} />
-            <ProductCard product={product} />
-            <ProductCard product={product} />
-            <ProductCard product={product} />
+            {products.map(product => <ProductCard key={product._id} product={product} />)}
+
         </div>
     )
 }

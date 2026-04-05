@@ -4,6 +4,8 @@ import ComponentHeading from '@/components/common/component-heading-section'
 import CategoryList from './category-list'
 import { useQuery } from '@tanstack/react-query'
 import { getCategories } from '@/api/category.api'
+import SectionLoading from '@/components/common/section-loading'
+import DataNotFound from '@/components/common/data-not-found'
 
 
 
@@ -23,9 +25,13 @@ const CategorySection = () => {
                 link='#'
             />
             {
-                isLoading ? <div>
-                    <p>Loading</p>
-                </div> : <CategoryList categories={data?.data} />
+                isLoading && <SectionLoading />
+            }
+            {
+                !isLoading && data && data.data.length > 0 && <CategoryList categories={data?.data} />
+            }
+            {
+                !isLoading && !data && data?.data?.length == 0 && <DataNotFound />
             }
         </div>
 

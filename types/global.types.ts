@@ -3,3 +3,9 @@ export interface IImage {
   public_id: string;
   _id: string;
 }
+
+export enum ROLE {
+  USER = "USER",
+  ADMIN = "ADMIN",
+  SUPER_ADMIN = "SUPER_ADMIN",
+}

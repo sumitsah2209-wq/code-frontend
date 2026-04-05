@@ -13,6 +13,15 @@ export const login = async (data: ILogin) => {
   }
 };
 
+export const logout = async () => {
+  try {
+    const response = await api.post("/auth/logout");
+    return response.data;
+  } catch (error: any) {
+    throw error.response.data;
+  }
+};
+
 export const verifyAccount = async (data: VerifyInput) => {
   try {
     const response = await api.post("/auth/verify-otp", data);
@@ -25,6 +34,24 @@ export const verifyAccount = async (data: VerifyInput) => {
 export const resendOTP = async (data: ResendOtpInput) => {
   try {
     const response = await api.post("/auth/resend-otp", data);
+    return response.data;
+  } catch (error: any) {
+    throw error.response.data;
+  }
+};
+
+export const getAllUsers = async () => {
+  try {
+    const response = await api.get("/users");
+    return response.data;
+  } catch (error: any) {
+    throw error.response.data;
+  }
+};
+
+export const getProfile = async () => {
+  try {
+    const response = await api.get("/auth/profile");
     return response.data;
   } catch (error: any) {
     throw error.response.data;

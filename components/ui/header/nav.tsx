@@ -1,10 +1,13 @@
+'use client'
 import Image from 'next/image'
-import React from 'react'
+import React, { useContext } from 'react'
 import NavLinks from './nav-links'
 import IconButtons from './icon-buttons'
 import AuthSection from './auth-section'
+import { AuthContext } from '@/context/auth.context'
 
 const Nav = () => {
+    const { user } = useContext(AuthContext)
     return (
         <nav className='h-16  px-16 shadow flex justify-between items-center'>
             {/* logo */}
@@ -20,8 +23,8 @@ const Nav = () => {
             {/* links */}
             <NavLinks />
             {/* auth */}
-            <div className='flex gap-5'>
-                <IconButtons />
+            <div className='flex items-center gap-5'>
+                {user && <IconButtons />}
                 <AuthSection />
             </div>
         </nav>

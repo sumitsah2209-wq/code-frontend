@@ -45,13 +45,13 @@ const SidebarLinks = () => {
     console.log(pathname)
 
     return (
-        <div className='flex flex-col gap-2'>
+        <div className='flex flex-col gap-1'>
             {
                 links.map((item) => {
                     const isActive = item.link === pathname
 
                     return (
-                        <Link key={item.link} href={item.link} className={`flex items-center gap-1 px-1  py-2 rounded font-semibold  hover:bg-primary/80 hover:text-white transition-all duration-300 ${isActive ? ' bg-primary text-white' : ''}`}>
+                        <Link key={item.link} href={item.link} className={`flex items-center gap-1 px-1  py-3 rounded font-semibold  hover:bg-primary/80 hover:text-white transition-all duration-300 ${isActive ? ' bg-primary text-white' : ''}`}>
                             {item.icon}
                             <p className='text-[14px]'>{item.label}</p>
 

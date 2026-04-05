@@ -1,3 +1,4 @@
+'use client'
 import { IProduct } from '@/types/product.types'
 import Image from 'next/image'
 import React from 'react'
@@ -5,14 +6,30 @@ import { TbCurrencyRupeeNepalese } from "react-icons/tb";
 import { FaRegHeart } from "react-icons/fa6";
 import Button from '../ui/buttons/button';
 import Link from 'next/link';
+import { useMutation } from '@tanstack/react-query';
+import { addToWishlist } from '@/api/wishlist.api';
+import toast from 'react-hot-toast';
 interface IProps {
     product: IProduct
 }
 const ProductCard = ({ product }: IProps) => {
+
+    const { mutate, isPending } = useMutation({
+        mutationFn: addToWishlist,
+        mutationKey: ['add-to-wishlist'],
+        onSuccess: (response) => {
+            toast.success(response.message)
+        },
+        onError: (error) => {
+            toast.error(error.message)
+        }
+    })
+
+
     return (
         <div className='w-65 border border-primary/20  rounded p-2 relative' >
             {/*add to wishlist button */}
-            <button className='absolute right-3 top-3 cursor-pointer'>
+            <button onClick={() => { mutate(product._id) }} disabled={isPending} className='absolute right-3 top-3 cursor-pointer disabled:cursor-not-allowed'>
                 <FaRegHeart
                     size={23}
                     className='text-primary'
@@ -41,7 +58,7 @@ const ProductCard = ({ product }: IProps) => {
                 <p className='text-[12px] text-gray-500 line-clamp-3  '>{product.description}</p>
 
             </div>
-            <Link href={`/product/${product._id}?name=${product.name}&desc=${product.description}`}
+            <Link href={`/products/${product._id}?name=${product.name}&desc=${product.description}`}
                 className='mt-6'
             >
                 <Button

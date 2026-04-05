@@ -10,7 +10,7 @@ const CategoryCard = ({ category }: Props) => {
     return (
         <div className='border border-primary/30 h-16 px-2 py-1 rounded-sm min-w-80 flex items-center gap-2 tracking-wider shadow bg-blue-50'>
             {/* image */}
-            {/* <div className='h-14 aspect-square rounded-sm'>
+            <div className='h-14 aspect-square rounded-sm'>
                 <Image
                     src={category.image.path}
                     alt={category.name}
@@ -19,7 +19,7 @@ const CategoryCard = ({ category }: Props) => {
                     className='h-full w-full rounded-sm'
                 />
 
-            </div> */}
+            </div>
             <div>
 
                 {/* name */}

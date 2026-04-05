@@ -12,7 +12,7 @@ const CategoryList = ({ categories }: IProps) => {
         <div className='mt-6 grid grid-cols-4 gap-4'>
 
             {
-                categories.map(category => <CategoryCard key={category._id} category={category} />)
+                categories?.map(category => <CategoryCard key={category._id} category={category} />)
             }
 
 
